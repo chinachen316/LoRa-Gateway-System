@@ -1,0 +1,6 @@
+--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I C:/Users/dell/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/STM32F1xx_HAL_Driver/Inc -I C:/Users/dell/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I C:/Users/dell/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/CMSIS/Device/ST/STM32F1xx/Include -I C:/Users/dell/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/CMSIS/Include -I ../common -I ../interface/LoRa -I ../Mid/FreeRTOS/include -I ../Mid/FreeRTOS/Portable -I ../Mid/FreeRTOS/Source -I ../Mid/FreeRTOS -I ../applacation -I ../interface
+-I.\RTE\_location_GW
+-IC:\Users\dell\AppData\Local\Arm\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include
+-IC:\Users\dell\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include
+-D__UVISION_VERSION="542" -DSTM32F10X_HD -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F103xE
+-o location_gw\spi.o --omf_browse location_gw\spi.crf --depend location_gw\spi.d "../Core/Src/spi.c"

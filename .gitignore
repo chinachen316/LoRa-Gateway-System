@@ -1,0 +1,23 @@
+# Keil
+*.uvguix.*
+*.uvoptx
+*.bak
+*.dep
+*.lst
+*.map
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+
+# Build
+Debug/
+Release/
+
+# vscode
+.vscode/
+
+# Logs
+*.log
