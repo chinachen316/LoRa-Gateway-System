@@ -1,7 +1,6 @@
 #include "ComDebug.h"
 
 
-
 void ComDebug_Init(void)
 {
     // 初始化
@@ -9,9 +8,9 @@ void ComDebug_Init(void)
 }
 
 
-int fputc(int ch, FILE *file)
+int fputc(int Ch,FILE *File)
 {
-    // 让printf方法重定向 使用串口USART1输出到电脑
-    HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, 0xffff);
-    return ch;
+    // 让printf方法重定向，使用串口usart1传输到电脑
+    HAL_UART_Transmit(&huart1, (uint8_t *)&Ch, 1, 60000);
+    return Ch;
 }

@@ -28,6 +28,7 @@
 "location_gw\comdebug.o"
 "location_gw\comtool.o"
 "location_gw\esp32.o"
+"location_gw\wifi.o"
 "location_gw\driver_llcc68.o"
 "location_gw\driver_llcc68_interface.o"
 "location_gw\driver_llcc68_lora.o"

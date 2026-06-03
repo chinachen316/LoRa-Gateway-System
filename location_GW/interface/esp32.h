@@ -17,15 +17,9 @@ extern uint16_t dmalen;
 
 extern volatile uint8_t chuankoubiaozhiwei;
 
-
-
-
 void ESP32_Init(void);
 void ESP32_Send_CMD(uint8_t *cmd, uint16_t cmdLength);
-void ESP32_ReadResponse();
-void ESP32_Parser();
+uint8_t ESP32_ReadResponse(void);
+uint8_t ESP32_Parser(uint8_t *chaxun);
 
-
-
-
-#endif 
+#endif

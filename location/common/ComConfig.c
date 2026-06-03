@@ -8,6 +8,12 @@ void RingBuffer_Init(RingBuffer_t *rb)
     rb->tail = 0;
 }
 
+void RingBuffer_Clear(RingBuffer_t *rb)
+{
+    rb->head = rb->tail;
+}
+
+
 void RingBuffer_Write(RingBuffer_t *rb, uint8_t *data, uint16_t len)
 {
     for (uint16_t i = 0; i < len; i++)

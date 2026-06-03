@@ -13,8 +13,8 @@ typedef struct
 
 typedef enum
 {
-    COMMON_OK,
     COMMON_ERROR,
+    COMMON_OK,
 }Commonstatus;
 
 
@@ -54,6 +54,8 @@ void RingBuffer_Init(RingBuffer_t *rb);
 void RingBuffer_Write(RingBuffer_t *rb, uint8_t *data, uint16_t len);
 
 uint8_t RingBuffer_Read(RingBuffer_t *rb);
+
+void RingBuffer_Clear(RingBuffer_t *rb);
 
 
 

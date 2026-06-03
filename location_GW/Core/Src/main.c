@@ -96,26 +96,24 @@ int main(void)
   MX_USART1_UART_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  App_GW_Init();
+  Int_LoRa_Init();
 
-  ESP32_Init();
+  WIFI_Init();
+  uint8_t ceshi[] = "Hello";
+  Debug_printf("对服务器进行测试");
+  WIFI_SendToServer(Ip, 21416, ceshi, 5);
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  HAL_Delay(2000);
-  uint8_t atCMD[] = "AT+GMR\r\n";
-  ESP32_Send_CMD(atCMD, strlen((char *)atCMD));
-  uint8_t atCMDd[] = "AT\r\n";
-  ESP32_Send_CMD(atCMDd, strlen((char *)atCMDd));
-
+  
   while (1)
   {
-    if (chuankoubiaozhiwei == 1)
-    {
-      chuankoubiaozhiwei = 0;
-      ESP32_ReadResponse();
-    }
+    App_GW_Receive_LoRa_Data();
+    App_GW_Send_Data_To_Sever();
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

@@ -392,7 +392,7 @@ typedef struct llcc68_handle_s
     uint8_t timeout;                                                      /**< timeout flag */
     uint8_t buf[384];                                                     /**< inner buffer */
     uint8_t receive_buf[256];                                             /**< receive buffer */
-    uint8_t receive_len                                                   
+    uint8_t receive_len;                                                  /**< receive length */
 } llcc68_handle_t;
 
 /**

@@ -1,4 +1,4 @@
-#include "esp32.h"
+﻿#include "esp32.h"
 
 uint8_t responeBuff[responeBuff_MAX_LEN];
 uint16_t responelen;
@@ -8,59 +8,100 @@ uint16_t dmalen;
 
 volatile uint8_t chuankoubiaozhiwei = 0;
 
+static void ESP32_ClearResponseBuffer(void)
+{
+    memset(responeBuff, 0, sizeof(responeBuff));
+    responelen = 0;
+}
 
+/**
+ * @brief esp32初始化
+ * @param 无
+ * @return 无
+ */
 void ESP32_Init(void)
 {
-    /* ���ڳ�ʼ�� */
-    // HAL_UART_Init();
-    MX_USART2_UART_Init();
-    memset(dmaBuff, 0, dmaBuff_MAX_LEN);
+    RingBuffer_Init(&ring_buff);
+    ESP32_ClearResponseBuffer();
+    memset(dmaBuff, 0, sizeof(dmaBuff));
+    dmalen = 0;
+    chuankoubiaozhiwei = 0;
+
     HAL_UARTEx_ReceiveToIdle_DMA(&huart2, dmaBuff, dmaBuff_MAX_LEN);
-    /* ����esp32 */
-    // uint8_t atCMD[] = "AT+RST\r\n";
-    // ESP32_Send_CMD(atCMD, strlen((char *)atCMD));
+    __HAL_DMA_DISABLE_IT(huart2.hdmarx, DMA_IT_HT);
+
     HAL_Delay(2000);
 }
+
+/**
+ * @brief esp32发送命令
+ * @param 无
+ * @return 无
+ */
 void ESP32_Send_CMD(uint8_t *cmd, uint16_t cmdLength)
 {
+    if ((cmd == NULL) || (cmdLength == 0U))
+    {
+        return;
+    }
+
     HAL_UART_Transmit(&huart2, cmd, cmdLength, 1000);
 }
 
-void ESP32_ReadResponse()
+/**
+ * @brief esp32接收反馈
+ * @param 无
+ * @return 无
+ */
+uint8_t ESP32_ReadResponse(void)
 {
     uint8_t ch = 0;
-    static uint16_t index = 0;
+    uint16_t index = 0;
+
+    ESP32_ClearResponseBuffer();
 
     while (ring_buff.head != ring_buff.tail)
     {
         ch = RingBuffer_Read(&ring_buff);
 
-        if (index >= sizeof(responeBuff) - 1)
+        if (index >= (sizeof(responeBuff) - 1U))
         {
-            index = 0;
-            memset(responeBuff, 0, sizeof(responeBuff));
+            ESP32_ClearResponseBuffer();
             Debug_printf("responeBuff overflow");
-            break;
+            return 0;
         }
 
-        responeBuff[index++] = ch;  
+        responeBuff[index++] = ch;
     }
 
     responeBuff[index] = '\0';
-    Debug_printf("responeBuff:%s", responeBuff);
+    responelen = index;
 
-    index = 0;
-    memset(responeBuff, 0, sizeof(responeBuff));
-    // memset(responeBuff, 0, sizeof(responeBuff));
-}
-
-void ESP32_Parser()
-{
-    if (strstr((char *)responeBuff, "OK") != NULL)
+    if (responelen == 0U)
     {
-        Debug_printf("responeBuff:%s", responeBuff);
-        memset(responeBuff, 0, sizeof(responeBuff));
+        return 0;
     }
 
+    Debug_printf("responeBuff:%s", responeBuff);
+    return 1;
 }
 
+/**
+ * @brief esp32反馈信息处理
+ * @param 无
+ * @return 无
+ */
+uint8_t ESP32_Parser(uint8_t *chaxun)
+{
+    if ((chaxun == NULL) || (responelen == 0U))
+    {
+        return 0;
+    }
+
+    if (strstr((char *)responeBuff, (char *)chaxun) != NULL)
+    {
+        return 1;
+    }
+
+    return 0;
+}
